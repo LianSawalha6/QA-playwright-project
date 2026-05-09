@@ -14,7 +14,6 @@
     "password": "SecurePass123!"
   },
 
-
   "invalidFirstNameUser": {
     "firstName": "234234",
     "lastName": "1224234",
@@ -225,4 +224,3 @@
     "password": ""
   }
 }
-
