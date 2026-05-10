@@ -19,7 +19,7 @@ export class LoginPage {
     async gotoLoginPage() {
 
         await this.page.goto(
-            'https://practicesoftwaretesting.com/auth/login'
+            process.env.BASE_URL + '/auth/login'
         );
     }
 

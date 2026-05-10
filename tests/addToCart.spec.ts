@@ -18,13 +18,13 @@ test.describe("Add to Cart Feature", () => {
 
   test.afterEach(async ({ page }) => {
     await page.goto("/checkout");
-    await page.waitForTimeout(1000);
+    await page.waitForTimeout(6000);
 
     while (true) {
       const count = await page.locator("a.btn-danger").count();
       if (count === 0) break;
       await page.locator("a.btn-danger").first().click();
-      await page.waitForTimeout(1000);
+      await page.waitForTimeout(6000);
       await page.waitForLoadState("networkidle");
     }
   });
