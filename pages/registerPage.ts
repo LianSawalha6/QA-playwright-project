@@ -56,7 +56,9 @@ export class RegisterPage {
       await this.dateOfBirthInput.fill(userData.dob);
       await this.emailInput.fill(userData.email);
       await this.passwordInput.fill(userData.password);
-      await this.countrySelect.selectOption(userData.country);
+      if (userData.country) { // أضف هذا الشرط
+    await this.countrySelect.selectOption(userData.country);
+  }
       await this.postalCodeInput.fill(userData.postalCode);
       await this.houseNumberInput.fill(userData.houseNumber);
       await this.streetInput.fill(userData.street);
@@ -68,6 +70,7 @@ export class RegisterPage {
     //need to fix to later cuz its hardcoded
     async submitRegistrationForm() {
       await this.registerButton.click();
-      await this.page.goto('https://practicesoftwaretesting.com/auth/login');
+      await this.page.waitForTimeout(1000);
+      //await this.page.goto('https://practicesoftwaretesting.com/auth/login');
     }
 }

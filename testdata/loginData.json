@@ -9,14 +9,14 @@
 
   {
     "title": "Valid login",
-    "email": "customer@practicesoftwaretesting.com",
-    "password": "welcome01",
+    "email": "talaqaqa123@test.com",
+    "password": "Test12345@",
     "valid": true
   },
 
   {
     "title": "Email not found",
-    "email": "s12323588@stu",
+    "email": "slian@stu",
     "password": "Password123!",
     "expectedMessage": "Invalid email or password",
     "valid": false
@@ -24,7 +24,7 @@
 
   {
     "title": "Invalid email format",
-    "email": "s12323588@stu.najah.",
+    "email": "slian@stu.najah.",
     "password": "Password123!",
     "expectedMessage": "Email format is invalid",
     "valid": false
@@ -32,7 +32,7 @@
 
   {
     "title": "Empty password",
-    "email": "s12323588@stu.najah.edu",
+    "email": "slian@stu.najah.edu",
     "password": "",
     "expectedMessage": "Password is required",
     "valid": false
@@ -40,7 +40,7 @@
 
   {
     "title": "Wrong password",
-    "email": "s12323588@stu.najah.edu",
+    "email": "slian@stu.najah.edu",
     "password": "wrongpass",
     "expectedMessage": "Invalid email or password",
     "valid": false

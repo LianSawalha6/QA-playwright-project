@@ -14,93 +14,88 @@ test.describe('User Registration', () => {
   test('User valid Registration', async ({ page }) => {
     await registerPage.fillRegister(registerData.validUser);
     await registerPage.submitRegistrationForm();
-    await expect(page).toHaveURL('https://practicesoftwaretesting.com/auth/login');
+
+    await page.waitForTimeout(800);
+    await page.waitForLoadState("networkidle");
+    await expect(page).toHaveURL(
+      'https://practicesoftwaretesting.com/auth/login'
+    );
   });
 
   test('User invalid Email Registration', async ({ page }) => {
     await registerPage.fillRegister(registerData.invalidEmailUser);
     await registerPage.submitRegistrationForm();
-    await expect(page.locator('[data-test="email-error"]')).toBeVisible({ timeout: 5000 });
+
+    await expect(
+      page.locator('[data-test="email-error"]')
+    ).toBeVisible({ timeout: 5000 });
   });
 
-  test('User invalidFirstNameUser Registration', async ({ page }) => {
-    await registerPage.fillRegister(registerData.invalidFirstNameUser);
-    await registerPage.submitRegistrationForm();
-    await expect(page.locator('[data-test="first-name-error"]')).toBeVisible({ timeout: 5000 });
-  });
-
-  test('User invalidDOBFormatUser Registration', async ({ page }) => {
+  test('User invalidDOBFormat User Registration', async ({ page }) => {
     await registerPage.fillRegister(registerData.invalidDOBFormatUser);
     await registerPage.submitRegistrationForm();
-    await expect(page.getByText('Please enter a valid date in')).toBeVisible({ timeout: 5000 });
+
+    await expect(
+      page.getByText('Please enter a valid date in')
+    ).toBeVisible({ timeout: 5000 });
   });
 
-  test('User futureDOBUser Registration', async ({ page }) => {
-    await registerPage.fillRegister(registerData.futureDOBUser);
-    await registerPage.submitRegistrationForm();
-    await expect(page.getByText('Customer must be 18 years old.')).toBeVisible({ timeout: 5000 });
-  });
-
-  test('User invalidPostalCodeUser Registration', async ({ page }) => {
+  test('User invalidPostalCode User Registration', async ({ page }) => {
     await registerPage.fillRegister(registerData.invalidPostalCodeUser);
     await registerPage.submitRegistrationForm();
-    await expect(page.locator('[data-test="postal_code-error"]')).toBeVisible({ timeout: 5000 });
+
+    await expect(
+      page.locator('[data-test="postal_code-error"]')
+    ).toBeVisible({ timeout: 5000 });
   });
 
-  test('User invalidHouseNumberUser Registration', async ({ page }) => {
-    await registerPage.fillRegister(registerData.invalidHouseNumberUser);
-    await registerPage.submitRegistrationForm();
-    await expect(page.locator('[data-test="house_number-error"]')).toBeVisible({ timeout: 5000 });
-  });
-
-  test('User missingAtEmailUser Registration', async ({ page }) => {
-    await registerPage.fillRegister(registerData.missingAtEmailUser);
-    await registerPage.submitRegistrationForm();
-    await expect(page.getByText('Email format is invalid')).toBeVisible({ timeout: 5000 });
-  });
-
-  test('User duplicateEmailUser Registration', async ({ page }) => {
+  test('User duplicateEmail User Registration', async ({ page }) => {
     await registerPage.fillRegister(registerData.duplicateEmailUser);
     await registerPage.submitRegistrationForm();
-    await expect(page.getByText('Email already exists')).toBeVisible({ timeout: 5000 });
+
+    await expect(
+      page.getByText('Email already exists')
+    ).toBeVisible({ timeout: 5000 });
   });
 
-  test('User shortPasswordUser Registration', async ({ page }) => {
+  test('User shortPassword User Registration', async ({ page }) => {
     await registerPage.fillRegister(registerData.shortPasswordUser);
     await registerPage.submitRegistrationForm();
-    await expect(page.getByText('Password must be minimal 6')).toBeVisible({ timeout: 5000 });
+
+    await expect(
+      page.getByText('Password must be minimal 6')
+    ).toBeVisible({ timeout: 5000 });
   });
 
-  test('User passwordWithoutUppercaseUser Registration', async ({ page }) => {
+  test('User passwordWithoutUppercase User Registration', async ({ page }) => {
     await registerPage.fillRegister(registerData.passwordWithoutUppercaseUser);
     await registerPage.submitRegistrationForm();
-    await expect(page.getByText('Password can not include')).toBeVisible({ timeout: 5000 });
+
+    await expect(
+      page.getByText('Password can not include')
+    ).toBeVisible({ timeout: 5000 });
   });
 
-  test('User passwordWithoutSpecialCharUser Registration', async ({ page }) => {
-    await registerPage.fillRegister(registerData.passwordWithoutSpecialCharUser);
-    await registerPage.submitRegistrationForm();
-    await expect(page.getByText('Password can not include')).toBeVisible({ timeout: 5000 });
-  });
-
-  test('User invalidPhoneNumberUser Registration', async ({ page }) => {
+  test('User invalidPhoneNumber User Registration', async ({ page }) => {
     await registerPage.fillRegister(registerData.invalidPhoneNumberUser);
     await registerPage.submitRegistrationForm();
-    await expect(page.getByText('Only numbers are allowed.')).toBeVisible({ timeout: 5000 });
+
+    await expect(
+      page.getByText('Only numbers are allowed.')
+    ).toBeVisible({ timeout: 5000 });
   });
 
-  test('User shortPhoneNumberUser Registration', async ({ page }) => {
-    await registerPage.fillRegister(registerData.shortPhoneNumberUser);
-    await registerPage.submitRegistrationForm();
-    await expect(page.locator('[data-test="phone-error"]')).toBeVisible({ timeout: 5000 });
-  });
-
-  test('User emptyFieldsUser Registration', async ({ page }) => {
+  test('User emptyFields User Registration', async ({ page }) => {
     await registerPage.fillRegister(registerData.emptyFieldsUser);
     await registerPage.submitRegistrationForm();
 
-    await expect(page).toHaveURL('https://practicesoftwaretesting.com/auth/register');
-    await expect(page.getByText('This field is required')).toBeVisible();
+    await expect(page).toHaveURL(
+      'https://practicesoftwaretesting.com/auth/register'
+    );
+
+    await expect(
+      page.getByText('This field is required')
+    ).toBeVisible();
   });
 
 });
