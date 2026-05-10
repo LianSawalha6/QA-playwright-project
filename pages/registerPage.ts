@@ -56,29 +56,21 @@ export class RegisterPage {
     await this.emailInput.fill(userData.email);
     await this.passwordInput.fill(userData.password);
     if (userData.country) {
-      await this.countrySelect.selectOption({
-        label: userData.country,
-      });
+      // أضف هذا الشرط
+      await this.countrySelect.selectOption(userData.country);
     }
     await this.postalCodeInput.fill(userData.postalCode);
     await this.houseNumberInput.fill(userData.houseNumber);
-    // await this.streetInput.fill(userData.street);
-    // await this.cityInput.fill(userData.city);
-    // await this.stateInput.fill(userData.state);
-    await this.phoneNumberInput.fill(userData.phoneNumber);
-  }
-  async editAddress(userData: RegisterData) {
     await this.streetInput.fill(userData.street);
-
     await this.cityInput.fill(userData.city);
-
     await this.stateInput.fill(userData.state);
+    await this.phoneNumberInput.fill(userData.phoneNumber);
   }
 
   //need to fix to later cuz its hardcoded
   async submitRegistrationForm() {
     await this.registerButton.click();
-    // مش لازم ننقله غصب عنه عصفحة تسجيل الدخول بعد التسجيل الناجح، بس ممكن نضيفه في الاختبار نفسه بعد التأكد من نجاح التسجيل
-    // await this.page.goto('https://practicesoftwaretesting.com/auth/login');
+    await this.page.waitForTimeout(1000);
+    //await this.page.goto('https://practicesoftwaretesting.com/auth/login');
   }
 }
