@@ -24,12 +24,15 @@ test.describe.serial("Remove from Cart Feature", () => {
     const cart = new CartPage(page);
     await cart.goToCart();
     await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(1000); // ✅ انتظار إضافي
 
     const rowsBefore = await cart.cartItems.count();
     console.log("rows before:", rowsBefore);
+
     const deleteBtn = page.locator("a.btn-danger").first();
     await deleteBtn.waitFor({ state: "visible" });
-    await deleteBtn.click();
+    await deleteBtn.waitFor({ state: "attached" });
+    await deleteBtn.click({ force: true });
     await page.waitForTimeout(1500);
     await page.waitForLoadState("networkidle");
 

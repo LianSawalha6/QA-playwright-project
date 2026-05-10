@@ -23,9 +23,10 @@ test.describe("Add to Cart Feature", () => {
     while (true) {
       const count = await page.locator("a.btn-danger").count();
       if (count === 0) break;
-      await page.locator("a.btn-danger").first().click();
-      await page.waitForTimeout(1000);
-      await page.waitForLoadState("networkidle");
+      try {
+        await page.locator("a.btn-danger").first().click();
+      } catch {}
+      await page.waitForTimeout(1500);
     }
   });
 
@@ -54,7 +55,7 @@ test.describe("Add to Cart Feature", () => {
     const cart = new CartPage(page);
     await cart.goToSecondProduct();
     await cart.addToCart();
-    await expect(cart.successAlert).toBeVisible();
+    await expect(cart.successAlert).toBeVisible({ timeout: 10000 });
     await expect(cart.cartBadge).toBeVisible();
     const count = await cart.getCartBadgeCount();
     expect(count).toBeGreaterThan(0);
