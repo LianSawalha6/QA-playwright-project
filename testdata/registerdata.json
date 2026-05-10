@@ -10,8 +10,8 @@
     "postalCode": "10001",
     "houseNumber": "123",
     "phoneNumber": "1234567890",
-    "email": "talaqaqa123@test.com",
-    "password": "Test12345@"
+    "email": "lian_new2026@example.com",
+    "password": "Xk9#mP2$vQ7nL4@w"
   },
 
   "invalidDOBFormatUser": {
@@ -70,7 +70,7 @@
     "postalCode": "4444",
     "houseNumber": "42",
     "phoneNumber": "1234567890",
-    "email": "s1232588@stu.najah.edu",
+    "email": "customer@practicesoftwaretesting.com",
     "password": "lS23232323Ls@_$"
   },
 
@@ -116,7 +116,7 @@
     "houseNumber": "42",
     "phoneNumber": "abc123",
     "email": "john.doe@example.com",
-    "password": "SecurePass123!"
+    "password": "Tr@velocity2026!X"
   },
 
   "emptyFieldsUser": {
@@ -134,4 +134,3 @@
     "password": ""
   }
 }
-
