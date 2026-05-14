@@ -1,0 +1,48 @@
+[
+  {
+    "title": "Empty email and password",
+    "email": "",
+    "password": "",
+    "expectedMessage": "Email is required",
+    "valid": false
+  },
+
+  {
+    "title": "Valid login",
+    "email": "customer3@practicesoftwaretesting.com",
+    "password": "pass123",
+    "valid": true
+  },
+
+  {
+    "title": "Email not found",
+    "email": "s12323588@stu",
+    "password": "Password123!",
+    "expectedMessage": "Invalid email or password",
+    "valid": false
+  },
+
+  {
+    "title": "Invalid email format",
+    "email": "s12323588@stu.najah.",
+    "password": "Password123!",
+    "expectedMessage": "Email format is invalid",
+    "valid": false
+  },
+
+  {
+    "title": "Empty password",
+    "email": "s12323588@stu.najah.edu",
+    "password": "",
+    "expectedMessage": "Password is required",
+    "valid": false
+  },
+
+  {
+    "title": "Wrong password",
+    "email": "s12323588@stu.najah.edu",
+    "password": "wrongpass",
+    "expectedMessage": "Invalid email or password",
+    "valid": false
+  }
+]

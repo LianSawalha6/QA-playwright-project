@@ -1,0 +1,136 @@
+{
+  "validUser": {
+    "firstName": "lian",
+    "lastName": "sawalha",
+    "dob": "2006-07-05",
+    "country": "Angola",
+    "street": "123 Main Street",
+    "city": "New York",
+    "state": "NY",
+    "postalCode": "10001",
+    "houseNumber": "123",
+    "phoneNumber": "1234567890",
+    "email": "lian_new2026@example.com",
+    "password": "Xk9#mP2$vQ7nL4@w"
+  },
+
+  "invalidDOBFormatUser": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "dob": "15-01-1990",
+    "country": "Anguilla",
+    "street": "Williamson Causeway",
+    "city": "East Marcus",
+    "state": "Pennsylvania",
+    "postalCode": "4444",
+    "houseNumber": "42",
+    "phoneNumber": "1234567890",
+    "email": "john.doe@example.com",
+    "password": "SecurePass123!"
+  },
+
+  "invalidPostalCodeUser": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "dob": "1990-01-15",
+    "country": "Anguilla",
+    "street": "Williamson Causeway",
+    "city": "East Marcus",
+    "state": "Pennsylvania",
+    "postalCode": "lian",
+    "houseNumber": "42",
+    "phoneNumber": "1234567890",
+    "email": "john.doe@example.com",
+    "password": "SecurePass123!"
+  },
+
+  "invalidEmailUser": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "dob": "1990-01-15",
+    "country": "Anguilla",
+    "street": "Williamson Causeway",
+    "city": "East Marcus",
+    "state": "Pennsylvania",
+    "postalCode": "4444",
+    "houseNumber": "42",
+    "phoneNumber": "1234567890",
+    "email": "s1232588@",
+    "password": "123456789abCD$"
+  },
+
+  "duplicateEmailUser": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "dob": "1990-01-15",
+    "country": "Anguilla",
+    "street": "Williamson Causeway",
+    "city": "East Marcus",
+    "state": "Pennsylvania",
+    "postalCode": "4444",
+    "houseNumber": "42",
+    "phoneNumber": "1234567890",
+    "email": "customer@practicesoftwaretesting.com",
+    "password": "lS23232323Ls@_$"
+  },
+
+  "shortPasswordUser": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "dob": "1990-01-15",
+    "country": "Anguilla",
+    "street": "Williamson Causeway",
+    "city": "East Marcus",
+    "state": "Pennsylvania",
+    "postalCode": "4444",
+    "houseNumber": "42",
+    "phoneNumber": "1234567890",
+    "email": "john.doe@example.com",
+    "password": "Ab1@"
+  },
+
+  "passwordWithoutUppercaseUser": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "dob": "1990-01-15",
+    "country": "Anguilla",
+    "street": "Williamson Causeway",
+    "city": "East Marcus",
+    "state": "Pennsylvania",
+    "postalCode": "4444",
+    "houseNumber": "42",
+    "phoneNumber": "1234567890",
+    "email": "john.doe@example.com",
+    "password": "password1@"
+  },
+
+  "invalidPhoneNumberUser": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "dob": "1990-01-15",
+    "country": "Anguilla",
+    "street": "Williamson Causeway",
+    "city": "East Marcus",
+    "state": "Pennsylvania",
+    "postalCode": "4444",
+    "houseNumber": "42",
+    "phoneNumber": "abc123",
+    "email": "john.doe@example.com",
+    "password": "Tr@velocity2026!X"
+  },
+
+  "emptyFieldsUser": {
+    "firstName": "",
+    "lastName": "",
+    "dob": "",
+    "country": "",
+    "street": "",
+    "city": "",
+    "state": "",
+    "postalCode": "",
+    "houseNumber": "",
+    "phoneNumber": "",
+    "email": "",
+    "password": ""
+  }
+}
