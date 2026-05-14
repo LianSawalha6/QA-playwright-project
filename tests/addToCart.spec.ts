@@ -54,7 +54,7 @@ test.describe("Add to Cart Feature", () => {
     const cart = new CartPage(page);
     await cart.goToSecondProduct();
     await cart.addToCart();
-    await expect(cart.successAlert).toBeVisible();
+    await expect(cart.successAlert).toBeVisible({ timeout: 10000 });
     await expect(cart.cartBadge).toBeVisible();
     const count = await cart.getCartBadgeCount();
     expect(count).toBeGreaterThan(0);

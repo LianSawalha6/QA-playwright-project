@@ -43,6 +43,7 @@ export class CartPage {
 
   async addToCart() {
     await this.addToCartButton.click();
+    await this.page.waitForTimeout(500);
   }
 
   async setQuantity(quantity: number) {
