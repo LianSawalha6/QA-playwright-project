@@ -1,16 +1,10 @@
 import { test, expect } from "@playwright/test";
-import { LoginPage } from "../pages/loginPage";
 import { CartPage } from "../pages/cartPage";
-
-const EMAIL = process.env.USER_EMAIL!;
-const PASSWORD = process.env.USER_PASSWORD!;
 
 test.describe.serial("Remove from Cart Feature", () => {
   test.beforeEach(async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.gotoLoginPage();
-    await loginPage.login(EMAIL, PASSWORD);
-    await expect(page).toHaveURL("/account");
+    // Ensure we start from account page with authenticated state
+    await page.goto("/account");
     const cart = new CartPage(page);
     await cart.goToFirstProduct();
     await cart.addToCart();
@@ -24,10 +18,9 @@ test.describe.serial("Remove from Cart Feature", () => {
     const cart = new CartPage(page);
     await cart.goToCart();
     await page.waitForLoadState("networkidle");
-    await page.waitForTimeout(1000); // ✅ انتظار إضافي
+    await page.waitForTimeout(1000); 
 
     const rowsBefore = await cart.cartItems.count();
-    console.log("rows before:", rowsBefore);
 
     const deleteBtn = page.locator("a.btn-danger").first();
     await deleteBtn.waitFor({ state: "visible" });
@@ -37,7 +30,6 @@ test.describe.serial("Remove from Cart Feature", () => {
     await page.waitForLoadState("networkidle");
 
     const rowsAfter = await cart.cartItems.count();
-    console.log("rows after:", rowsAfter);
 
     expect(rowsAfter).toBe(rowsBefore - 1);
   });

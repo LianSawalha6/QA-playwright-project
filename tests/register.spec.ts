@@ -3,93 +3,82 @@ import { RegisterPage } from "../pages/registerPage";
 import registerData from "../testdata/registerData.json";
 
 test.describe("User Registration", () => {
+
   let registerPage: RegisterPage;
 
   test.beforeEach(async ({ page }) => {
     registerPage = new RegisterPage(page);
-    await page.goto("https://practicesoftwaretesting.com/auth/register");
-  });
 
-  test("User valid Registration", async ({ page }) => {
-    const uniqueEmail = `testuser_${Date.now()}@example.com`;
-    const validUser = { ...registerData.validUser, email: uniqueEmail };
-
-    await registerPage.fillRegister(validUser);
-    await registerPage.submitRegistrationForm();
-
-    await page.waitForTimeout(2000);
-    await expect(page).toHaveURL(
-      "https://practicesoftwaretesting.com/auth/login",
+    await page.goto(
+      "/auth/register"
     );
   });
 
-  test("User invalid Email Registration", async ({ page }) => {
-    await registerPage.fillRegister(registerData.invalidEmailUser);
-    await registerPage.submitRegistrationForm();
+  for (const data of registerData) {
 
-    await expect(page.locator('[data-test="email-error"]')).toBeVisible({
-      timeout: 5000,
+    test(data.title, async ({ page }) => {
+
+      let userData = data;
+
+      // Generate unique email for valid registration
+      if (data.valid) {
+
+        const uniqueEmail =
+          `testuser_${Date.now()}@example.com`;
+
+        userData = {
+          ...data,
+          email: uniqueEmail,
+        };
+      }
+
+      await registerPage.fillRegister(userData);
+
+      await registerPage.submitRegistrationForm();
+
+      await page.waitForTimeout(2000);
+
+      // Valid case
+      if (data.valid) {
+
+        await expect(page).toHaveURL(
+          data.expectedUrl
+        );
+
+      } else {
+
+        // Error locator
+        if (data.expectedError) {
+
+          await expect(
+            page.locator(
+              `[data-test="${data.expectedError}"]`
+            )
+          ).toBeVisible({
+            timeout: 5000,
+          });
+
+        }
+
+        // Error message
+        else if (data.expectedMessage) {
+
+          await expect(
+            page.getByText(data.expectedMessage)
+          ).toBeVisible({
+            timeout: 5000,
+          });
+
+        }
+
+        // URL validation
+        else if (data.expectedUrl) {
+
+          await expect(page).toHaveURL(
+            data.expectedUrl
+          );
+        }
+      }
     });
-  });
-
-  test("User invalidDOBFormat User Registration", async ({ page }) => {
-    await registerPage.fillRegister(registerData.invalidDOBFormatUser);
-    await registerPage.submitRegistrationForm();
-
-    await expect(page.getByText("Please enter a valid date in")).toBeVisible({
-      timeout: 5000,
-    });
-  });
-
-  test("User invalidPostalCode User Registration", async ({ page }) => {
-    await registerPage.fillRegister(registerData.invalidPostalCodeUser);
-    await registerPage.submitRegistrationForm();
-    await expect(page).toHaveURL(
-      "https://practicesoftwaretesting.com/auth/register",
-    );
-  });
-
-  test("User duplicateEmail User Registration", async ({ page }) => {
-    await registerPage.fillRegister(registerData.duplicateEmailUser);
-    await registerPage.submitRegistrationForm();
-
-    await expect(
-      page.getByText("A customer with this email address already exists."),
-    ).toBeVisible({
-      timeout: 5000,
-    });
-  });
-
-  test("User shortPassword User Registration", async ({ page }) => {
-    await registerPage.fillRegister(registerData.shortPasswordUser);
-    await registerPage.submitRegistrationForm();
-
-    await expect(page.getByText("Password must be minimal 6")).toBeVisible({
-      timeout: 5000,
-    });
-  });
-
-  test("User passwordWithoutUppercase User Registration", async ({ page }) => {
-    await registerPage.fillRegister(registerData.passwordWithoutUppercaseUser);
-    await registerPage.submitRegistrationForm();
-
-    await expect(page.getByText("Password can not include")).toBeVisible({
-      timeout: 5000,
-    });
-  });
-
-  test("User invalidPhoneNumber User Registration", async ({ page }) => {
-    await registerPage.fillRegister(registerData.invalidPhoneNumberUser);
-    await registerPage.submitRegistrationForm();
-
-    await expect(page.getByText("Only numbers are allowed.")).toBeVisible({
-      timeout: 5000,
-    });
-  });
-
-  test("User emptyFields User Registration", async ({ page }) => {
-    await registerPage.fillRegister(registerData.emptyFieldsUser);
-    await registerPage.submitRegistrationForm();
-    await expect(page.locator('[data-test="first-name-error"]')).toBeVisible();
-  });
+  }
 });

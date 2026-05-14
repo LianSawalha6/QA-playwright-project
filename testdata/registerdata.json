@@ -1,5 +1,6 @@
-{
-  "validUser": {
+[
+  {
+    "title": "TC01 - Valid user registration",
     "firstName": "lian",
     "lastName": "sawalha",
     "dob": "2006-07-05",
@@ -11,40 +12,13 @@
     "houseNumber": "123",
     "phoneNumber": "1234567890",
     "email": "lian_new2026@example.com",
-    "password": "Xk9#mP2$vQ7nL4@w"
+    "password": "Xk9#mP2$vQ7nL4@w",
+    "valid": true,
+    "expectedUrl": "https://practicesoftwaretesting.com/auth/login"
   },
 
-  "invalidDOBFormatUser": {
-    "firstName": "John",
-    "lastName": "Doe",
-    "dob": "15-01-1990",
-    "country": "Anguilla",
-    "street": "Williamson Causeway",
-    "city": "East Marcus",
-    "state": "Pennsylvania",
-    "postalCode": "4444",
-    "houseNumber": "42",
-    "phoneNumber": "1234567890",
-    "email": "john.doe@example.com",
-    "password": "SecurePass123!"
-  },
-
-  "invalidPostalCodeUser": {
-    "firstName": "John",
-    "lastName": "Doe",
-    "dob": "1990-01-15",
-    "country": "Anguilla",
-    "street": "Williamson Causeway",
-    "city": "East Marcus",
-    "state": "Pennsylvania",
-    "postalCode": "lian",
-    "houseNumber": "42",
-    "phoneNumber": "1234567890",
-    "email": "john.doe@example.com",
-    "password": "SecurePass123!"
-  },
-
-  "invalidEmailUser": {
+  {
+    "title": "TC02 - Invalid email format",
     "firstName": "John",
     "lastName": "Doe",
     "dob": "1990-01-15",
@@ -56,10 +30,49 @@
     "houseNumber": "42",
     "phoneNumber": "1234567890",
     "email": "s1232588@",
-    "password": "123456789abCD$"
+    "password": "123456789abCD$",
+    "valid": false,
+    "expectedError": "email-error"
   },
 
-  "duplicateEmailUser": {
+  {
+    "title": "TC03 - Invalid DOB format",
+    "firstName": "John",
+    "lastName": "Doe",
+    "dob": "15-01-1990",
+    "country": "Anguilla",
+    "street": "Williamson Causeway",
+    "city": "East Marcus",
+    "state": "Pennsylvania",
+    "postalCode": "4444",
+    "houseNumber": "42",
+    "phoneNumber": "1234567890",
+    "email": "john.doe@example.com",
+    "password": "SecurePass123!",
+    "valid": false,
+    "expectedMessage": "Please enter a valid date in"
+  },
+
+  {
+    "title": "TC04 - Invalid postal code",
+    "firstName": "John",
+    "lastName": "Doe",
+    "dob": "1990-01-15",
+    "country": "Anguilla",
+    "street": "Williamson Causeway",
+    "city": "East Marcus",
+    "state": "Pennsylvania",
+    "postalCode": "lian",
+    "houseNumber": "42",
+    "phoneNumber": "1234567890",
+    "email": "john.doe@example.com",
+    "password": "SecurePass123!",
+    "valid": false,
+    "expectedUrl": "https://practicesoftwaretesting.com/auth/register"
+  },
+
+  {
+    "title": "TC05 - Duplicate email",
     "firstName": "John",
     "lastName": "Doe",
     "dob": "1990-01-15",
@@ -71,10 +84,13 @@
     "houseNumber": "42",
     "phoneNumber": "1234567890",
     "email": "customer@practicesoftwaretesting.com",
-    "password": "lS23232323Ls@_$"
+    "password": "lS23232323Ls@_$",
+    "valid": false,
+    "expectedMessage": "A customer with this email address already exists."
   },
 
-  "shortPasswordUser": {
+  {
+    "title": "TC06 - Short password",
     "firstName": "John",
     "lastName": "Doe",
     "dob": "1990-01-15",
@@ -86,10 +102,13 @@
     "houseNumber": "42",
     "phoneNumber": "1234567890",
     "email": "john.doe@example.com",
-    "password": "Ab1@"
+    "password": "Ab1@",
+    "valid": false,
+    "expectedMessage": "Password must be minimal 6"
   },
 
-  "passwordWithoutUppercaseUser": {
+  {
+    "title": "TC07 - Password without uppercase",
     "firstName": "John",
     "lastName": "Doe",
     "dob": "1990-01-15",
@@ -101,10 +120,13 @@
     "houseNumber": "42",
     "phoneNumber": "1234567890",
     "email": "john.doe@example.com",
-    "password": "password1@"
+    "password": "password1@",
+    "valid": false,
+    "expectedMessage": "Password can not include"
   },
 
-  "invalidPhoneNumberUser": {
+  {
+    "title": "TC08 - Invalid phone number",
     "firstName": "John",
     "lastName": "Doe",
     "dob": "1990-01-15",
@@ -116,10 +138,13 @@
     "houseNumber": "42",
     "phoneNumber": "abc123",
     "email": "john.doe@example.com",
-    "password": "Tr@velocity2026!X"
+    "password": "Tr@velocity2026!X",
+    "valid": false,
+    "expectedMessage": "Only numbers are allowed."
   },
 
-  "emptyFieldsUser": {
+  {
+    "title": "TC09 - Empty required fields",
     "firstName": "",
     "lastName": "",
     "dob": "",
@@ -131,6 +156,8 @@
     "houseNumber": "",
     "phoneNumber": "",
     "email": "",
-    "password": ""
+    "password": "",
+    "valid": false,
+    "expectedError": "first-name-error"
   }
-}
+]

@@ -1,18 +1,10 @@
 import { test, expect } from "@playwright/test";
-import { LoginPage } from "../pages/loginPage";
 import { CartPage } from "../pages/cartPage";
-
-// const PRODUCT_1 = process.env.PRODUCT_URL_1!;
-// const PRODUCT_2 = process.env.PRODUCT_URL_2!;
-// const PRODUCT_3 = process.env.PRODUCT_URL_3!;
-const EMAIL = process.env.USER_EMAIL!;
-const PASSWORD = process.env.USER_PASSWORD!;
 
 test.describe("Add to Cart Feature", () => {
   test.beforeEach(async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.gotoLoginPage();
-    await loginPage.login(EMAIL, PASSWORD);
+    // Navigate to account page to ensure authenticated state is active
+    await page.goto("/account");
     await expect(page).toHaveURL("/account");
   });
 
@@ -39,17 +31,6 @@ test.describe("Add to Cart Feature", () => {
     await expect(cart.successAlert).toBeVisible();
   });
 
-  // test("TC02 - Add item with quantity 2 and verify success alert", async ({
-  //   page,
-  // }) => {
-  //   console.log("PRODUCT_1 value:", PRODUCT_1);
-  //   console.log("PRODUCT_1 value:", PRODUCT_1);
-  //   const cart = new CartPage(page);
-  //   await cart.goToProduct(PRODUCT_1);
-  //   await cart.setQuantity(2);
-  //   await cart.addToCart();
-  //   await expect(cart.successAlert).toBeVisible();
-  // });
 
   test("TC03 - Cart badge updates after adding item", async ({ page }) => {
     const cart = new CartPage(page);
@@ -93,21 +74,16 @@ test.describe("Add to Cart Feature", () => {
   test("TC06 - Add to cart button is disabled for out of stock product", async ({
     page,
   }) => {
-    // روح الهوم وفلتر by availability
     await page.goto("/");
 
-    // دور على أي منتج عنده "Out of stock" label
     const outOfStockLabel = page.getByText("Out of stock").first();
 
-    // إذا ما في out of stock على الهوم، روح على صفحة ثانية
     if ((await outOfStockLabel.count()) === 0) {
       await page.goto("/?page=2");
     }
 
-    // اضغط على المنتج
     await outOfStockLabel.first().click();
 
-    // تأكد إن الزر disabled
     await expect(
       page.locator('button[data-test="add-to-cart"]'),
     ).toBeDisabled();

@@ -56,7 +56,6 @@ export class RegisterPage {
     await this.emailInput.fill(userData.email);
     await this.passwordInput.fill(userData.password);
     if (userData.country) {
-      // أضف هذا الشرط
       await this.countrySelect.selectOption(userData.country);
     }
     await this.postalCodeInput.fill(userData.postalCode);
@@ -71,6 +70,5 @@ export class RegisterPage {
   async submitRegistrationForm() {
     await this.registerButton.click();
     await this.page.waitForTimeout(1000);
-    //await this.page.goto('https://practicesoftwaretesting.com/auth/login');
   }
 }
