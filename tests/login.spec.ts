@@ -3,6 +3,8 @@ import { LoginPage } from "../pages/loginPage";
 
 import loginData from "../testdata/loginData.json";
 
+
+
 test.describe("Login Feature", () => {
   let loginPage: LoginPage;
 
@@ -19,7 +21,7 @@ test.describe("Login Feature", () => {
 
       if (data.valid) {
         await expect(page).toHaveURL(
-          "https://practicesoftwaretesting.com/account",
+          "/account",
         );
       } else {
         await expect(page.locator("body")).toContainText(

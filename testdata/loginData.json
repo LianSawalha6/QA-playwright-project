@@ -1,6 +1,6 @@
 [
   {
-    "title": "Empty email and password",
+    "title": "TC01- Empty email and password",
     "email": "",
     "password": "",
     "expectedMessage": "Email is required",
@@ -8,14 +8,14 @@
   },
 
   {
-    "title": "Valid login",
+    "title": "TC02- Valid login",
     "email": "customer3@practicesoftwaretesting.com",
     "password": "pass123",
     "valid": true
   },
 
   {
-    "title": "Email not found",
+    "title": "TC03- Email not found",
     "email": "slian@stu",
     "password": "Password123!",
     "expectedMessage": "Invalid email or password",
@@ -23,7 +23,7 @@
   },
 
   {
-    "title": "Invalid email format",
+    "title": "TC04- Invalid email format",
     "email": "slian@stu.najah.",
     "password": "Password123!",
     "expectedMessage": "Email format is invalid",
@@ -31,7 +31,7 @@
   },
 
   {
-    "title": "Empty password",
+    "title": "TC05- Empty password",
     "email": "slian@stu.najah.edu",
     "password": "",
     "expectedMessage": "Password is required",
@@ -39,7 +39,7 @@
   },
 
   {
-    "title": "Wrong password",
+    "title": "TC06- Wrong password",
     "email": "slian@stu.najah.edu",
     "password": "wrongpass",
     "expectedMessage": "Invalid email or password",

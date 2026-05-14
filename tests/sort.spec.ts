@@ -7,10 +7,10 @@ test.describe('Sort Feature', () => {
 
     test.beforeEach(async ({ page }) => {
         productPage = new ProductPage(page);
-        await page.goto('https://practicesoftwaretesting.com/');
+        await page.goto('/');
     });
 
-    test('Sort products A-Z', async () => {
+    test('TC01 - Sort products A-Z', async () => {
 
         await productPage.sortBy('name,asc');
 
@@ -23,7 +23,7 @@ test.describe('Sort Feature', () => {
         expect(names).toEqual(sorted);
     });
 
-    test('Sort products Price High to Low', async () => {
+    test('TC02 - Sort products Price High to Low', async () => {
 
         await productPage.sortBy('price,desc');
 
