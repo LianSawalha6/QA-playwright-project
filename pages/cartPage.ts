@@ -42,9 +42,9 @@ export class CartPage {
   }
 
   async addToCart() {
-    await this.addToCartButton.click();
-    await this.page.waitForTimeout(500);
-  }
+  await this.addToCartButton.click();
+  await this.successAlert.waitFor({ state: "visible", timeout: 10000 });
+}
 
   async setQuantity(quantity: number) {
     await this.quantityInput.clear();

@@ -66,7 +66,6 @@ export class RegisterPage {
     await this.phoneNumberInput.fill(userData.phoneNumber);
   }
 
-  //need to fix to later cuz its hardcoded
   async submitRegistrationForm() {
     await this.registerButton.click();
     await this.page.waitForTimeout(1000);

@@ -21,6 +21,7 @@ test.describe.serial("Remove from Cart Feature", () => {
     await page.waitForTimeout(1000); 
 
     const rowsBefore = await cart.cartItems.count();
+    console.log("rows before:", rowsBefore);
 
     const deleteBtn = page.locator("a.btn-danger").first();
     await deleteBtn.waitFor({ state: "visible" });
@@ -30,6 +31,7 @@ test.describe.serial("Remove from Cart Feature", () => {
     await page.waitForLoadState("networkidle");
 
     const rowsAfter = await cart.cartItems.count();
+    console.log("rows after:", rowsAfter);
 
     expect(rowsAfter).toBe(rowsBefore - 1);
   });
