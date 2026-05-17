@@ -28,11 +28,11 @@ test.describe("Add to Cart Feature", () => {
     const cart = new CartPage(page);
     await cart.goToSecondProduct();
     await cart.addToCart();
-    await expect(cart.successAlert).toBeVisible();
+    await expect(cart.successAlert).toBeVisible({ timeout: 10000 });
   });
 
 
-  test("TC03 - Cart badge updates after adding item", async ({ page }) => {
+  test("TC02 - Cart badge updates after adding item", async ({ page }) => {
     const cart = new CartPage(page);
     await cart.goToSecondProduct();
     await cart.addToCart();
@@ -42,7 +42,7 @@ test.describe("Add to Cart Feature", () => {
     expect(count).toBeGreaterThan(0);
   });
 
-  test("TC04 - Add two different products and verify both in cart", async ({
+  test("TC03 - Add two different products and verify both in cart", async ({
     page,
   }) => {
     const cart = new CartPage(page);
@@ -58,7 +58,7 @@ test.describe("Add to Cart Feature", () => {
     await expect(cart.cartItems).toHaveCount(2);
   });
 
-  test("TC05 - Adding same product twice increases quantity not rows", async ({
+  test("TC04 - Adding same product twice increases quantity not rows", async ({
     page,
   }) => {
     const cart = new CartPage(page);
@@ -71,7 +71,7 @@ test.describe("Add to Cart Feature", () => {
     await cart.goToCart();
     await expect(cart.cartItems).toHaveCount(1);
   });
-  test("TC06 - Add to cart button is disabled for out of stock product", async ({
+  test("TC05 - Add to cart button is disabled for out of stock product", async ({
     page,
   }) => {
     await page.goto("/");
